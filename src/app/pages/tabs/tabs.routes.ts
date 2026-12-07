@@ -20,6 +20,10 @@ export const routes: Routes = [
         loadComponent: () => import('../exercises/exercises.page').then((m) => m.ExercisesPage),
       },
       {
+        path: 'trainingprogramm',
+        loadComponent: () => import('../trainingprogramm/trainingprogramm.page').then((m) => m.TrainingprogrammPage),
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full',
