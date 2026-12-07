@@ -24,6 +24,10 @@ export const routes: Routes = [
         loadComponent: () => import('../trainingprogramm/trainingprogramm.page').then((m) => m.TrainingprogrammPage),
       },
       {
+        path: 'user-account',
+        loadComponent: () => import('../user-account/user-account.page').then((m) => m.UserAccountPage),
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full',
