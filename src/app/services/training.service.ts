@@ -2,6 +2,7 @@
 import { Injectable } from "@angular/core";
 
 import { SupabaseService } from './supabase.service';
+import { Exercise } from "../data/exercise";
 
 
 @Injectable({
@@ -12,18 +13,28 @@ export class Training {
 
   constructor(private supabase: SupabaseService) {}
 
-   async getExercises () : Promise <any> {
-      const { data } = await this.supabase.client
+
+  /**
+   * Load all Exercises
+   * @returns list of all exercises
+   */
+  async getExercises () : Promise <any> {
+    const { data } = await this.supabase.client
+    .from('exercise')
+    .select('*')
+    .order('name')
+
+    return data || []
+  }
+
+  /**
+   * Loads one exercise
+   * @param id exercise id
+   * @returns one specific exercise
+   */
+  async getExercise (id: number) : Promise <any> {
+    const { data } = await this.supabase.client
       .from('exercise')
-      .select('*')
-      .order('name')
-
-      return data || []
-   }
-
-  /*async getFood (id: number) : Promise<any> {
-    const { data } = await this.supabase
-      .from(FOOD_TABLE)
       .select('*')
       .eq('id', id)
       .single()
@@ -31,33 +42,15 @@ export class Training {
     return data || {}
   }
 
-  async getFoods () : Promise<any> {
-    const { data } = await this.supabase
-      .from(FOOD_TABLE)
-      .select('*')
-      .order('name')
-
-    return data || []
-  }
-
-  async updateFood (food: Food) : Promise<any> {
-    const {data} = await this.supabase
-      .from(FOOD_TABLE)
-      .update(food)
-      .eq('id', food.id)
-      .select()
-
-    return data
-  }
-
-  async createFood(food : Food) : Promise<any>{
-
-    const {data} = await this.supabase
-      .from(FOOD_TABLE)
+  async createExercise(exercise : Exercise) : Promise<any>{
+    const {data} = await this.supabase.client
+      .from('exercise')
       .insert({
-        name: food.name,
-        category: food.category,
-        score: food.score
+        name: exercise.name,
+        category: exercise.category,
+        description: exercise.description || '',
+        is_unilateral: exercise.is_unilateral || false,
+        created_at: exercise.created_at
       })
       .select('*')
       .single();
@@ -65,14 +58,23 @@ export class Training {
     return data
   }
 
-  async deleteFood (food: Food) : Promise<any> {
-    const {data} = await this.supabase
-      .from(FOOD_TABLE)
-      .delete()
-      .eq('id', food.id)
+  async updateExercise (exercise: Exercise) : Promise<any> {
+    const {data} = await this.supabase.client
+      .from('exercise')
+      .update(exercise)
+      .eq('id', exercise.id)
       .select()
 
     return data
-  }*/
+  }
 
+  async deleteExercise (exercise: Exercise) : Promise<any> {
+    const {data} = await this.supabase.client
+      .from('exercise')
+      .delete()
+      .eq('id', exercise.id)
+      .select()
+
+    return data
+  }
 }
