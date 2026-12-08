@@ -1,0 +1,7 @@
+<ion-list>
+  @for (exercise of exercises(); track exercise) {
+    <ion-item-group>
+      <ion-label>{{ exercise.name }} - {{ exercise.category }}</ion-label>
+    </ion-item-group>
+  }
+</ion-list>

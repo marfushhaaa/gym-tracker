@@ -1,7 +1,7 @@
 
 import { Injectable } from "@angular/core";
 
-import type { SupabaseService } from './supabase.service';
+import { SupabaseService } from './supabase.service';
 
 
 @Injectable({
