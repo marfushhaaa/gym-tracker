@@ -4,7 +4,7 @@ import { IonLabel, IonList, IonItemGroup, IonItemDivider, IonItemSliding, IonIte
 
 
 import type { Exercise } from '../../data/exercise';
-import { Training } from '../../services/training.service';
+import { Training } from '../../services/exercise.service';
 
 @Component({
   selector: 'app-exercise-list',
@@ -15,8 +15,10 @@ import { Training } from '../../services/training.service';
 export class ExerciseListComponent implements OnInit {
   constructor() {}
 
-  trainingServise: Training = inject(Training)
+  trainingService: Training = inject(Training)
   exercises: WritableSignal<Exercise[]> = signal([])
+
+
   categories = computed(() =>
     [...new Set(this.exercises().map(e => e.category))])
 
@@ -25,7 +27,7 @@ export class ExerciseListComponent implements OnInit {
     }
 
     async loadData(): Promise<void> {
-        this.trainingServise.getExercises()
+        this.trainingService.getExercises()
             .then(data => {
                 this.exercises.set(data)
             })
@@ -39,5 +41,19 @@ export class ExerciseListComponent implements OnInit {
         }
         return filteredExercises
     }
-    
+
+    async create(exercise: Exercise) {
+        const created = await this.trainingService.createExercise(exercise)
+        this.exercises.update(list => [...list, created])
+    }
+
+    async update(exercise: Exercise) {
+        const updated = await this.trainingService.updateExercise(exercise)
+        this.exercises.update(list => list.map(e => e.id === updated.id ? updated : e))
+    }
+
+    async delete(exercise: Exercise) {
+        await this.trainingService.deleteExercise(exercise)
+        this.exercises.update(list => list.filter(e => e.id !== exercise.id))
+    }
 }

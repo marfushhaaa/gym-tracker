@@ -48,9 +48,8 @@ export class Training {
       .insert({
         name: exercise.name,
         category: exercise.category,
-        description: exercise.description || '',
-        is_unilateral: exercise.is_unilateral || false,
-        created_at: exercise.created_at
+        description: exercise.description || null,
+        is_unilateral: exercise.is_unilateral
       })
       .select('*')
       .single();
