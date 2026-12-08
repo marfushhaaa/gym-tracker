@@ -9,7 +9,7 @@ import { Exercise } from "../data/exercise";
   providedIn: 'root'
 })
 
-export class Training {
+export class ExerciseService {
 
   constructor(private supabase: SupabaseService) {}
 
