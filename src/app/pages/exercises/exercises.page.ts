@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
 
-import { ExerciseListComponent } from '../../components/exercise-list.component/exercise-list.component';
+import { ExerciseListComponent } from '../../components/exercise-list/exercise-list.component';
 
 @Component({
   selector: 'app-exercises',
