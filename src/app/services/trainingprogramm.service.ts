@@ -31,7 +31,7 @@ export class TrainingprogrammService {
    async getPrograms() : Promise <any> {
       const { data, error } = await this.supabase.client
          .from('training_program')
-         .select('*')
+         .select('*, program_exercise(*, exercise(*))')
          .order('title')
 
       if (error) throw error

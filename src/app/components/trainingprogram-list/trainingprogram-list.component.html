@@ -1,1 +1,10 @@
-<p>trainingprogram-list works!</p>
+
+
+<ion-list>
+  @for (program of trainingProgramm(); track program.id) {
+    <ion-item-divider>{{ program.title }}</ion-item-divider>
+    @for (pe of program.program_exercise; track pe.id) {
+      <ion-item>{{ pe.exercise?.name }} – {{ pe.sets }} × {{ pe.reps_min }}–{{ pe.reps_max }}</ion-item>
+    }
+  }
+</ion-list>
