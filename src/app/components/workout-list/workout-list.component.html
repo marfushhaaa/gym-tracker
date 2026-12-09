@@ -16,23 +16,39 @@
   </ion-select>
 </ion-item>
 
-<!-- Wourkout-Set -->
-@for (set of sets(); track $index) {
-  <ion-card>
-    <ion-item lines="none">
-      <ion-label>
-        {{ set.exercise?.name }}
-        <p>Satz {{ set.set_number }}</p>
-      </ion-label>
-      <ion-input type="number" placeholder="kg" [(ngModel)]="set.weight"></ion-input>
-      <ion-input type="number" placeholder="Reps" [(ngModel)]="set.reps"></ion-input>
-    </ion-item>
-  </ion-card>
-}
+<!-- Workout Sets -->
+<ion-accordion-group [multiple]="true">
+  @for (group of groups(); track $index) {
+    <ion-accordion [value]="$index">
 
-<!-- Save -->
+      <ion-item slot="header">
+        <ion-label>
+          {{ group.name }}
+          <p>{{ group.sets.length }} Sätze</p>
+        </ion-label>
+      </ion-item>
+
+      <div slot="content" class="sets">
+        @for (set of group.sets; track $index) {
+          <div class="set-row">
+            <span class="set-label">Satz {{ set.set_number }}</span>
+            <ion-input class="box" type="number" inputmode="decimal"
+              label="kg" labelPlacement="stacked" [(ngModel)]="set.weight">
+            </ion-input>
+            <ion-input class="box" type="number" inputmode="numeric"
+              label="Reps" labelPlacement="stacked" [(ngModel)]="set.reps">
+            </ion-input>
+          </div>
+        }
+      </div>
+
+    </ion-accordion>
+  }
+</ion-accordion-group>
+
+<!-- Speichern -->
 @if (program()) {
-  <ion-button expand="block" (click)="save()">Workout speichern</ion-button>
+  <ion-button expand="block" class="save" (click)="save()">Workout speichern</ion-button>
 }
 
 <ion-toast
