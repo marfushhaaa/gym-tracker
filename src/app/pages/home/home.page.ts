@@ -3,21 +3,19 @@ import { DatePipe } from '@angular/common'
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonIcon, IonButton, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, IonToggle } from '@ionic/angular';
 
 import { ThemeService } from '../../services/theme.services';
-import { addIcons } from 'ionicons';
-import { personCircle } from 'ionicons/icons';
 
 import { Workout } from '../../data/workout';
 import { WorkoutService } from '../../services/workout.service';
+import { NavComponent } from '../../components/nav/nav.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [ IonButton, IonIcon, IonButtons, IonHeader, IonToolbar, IonTitle, IonContent, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, DatePipe, IonToggle],
+  imports: [ IonButton, IonIcon, IonButtons, IonHeader, IonToolbar, IonTitle, IonContent, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, DatePipe, IonToggle, NavComponent],
 })
 export class HomePage {
   constructor() {
-    addIcons({ personCircle });
   }
 
   theme = inject(ThemeService)
