@@ -33,6 +33,8 @@ export class WorkoutService {
          .from('workout')
          .select('*, training_program(title), workout_set(*, exercise(*))')
          .order('date', { ascending: false })
+         .order('exercise_id', { referencedTable: 'workout_set' })
+         .order('set_number', { referencedTable: 'workout_set' })
 
       if (error) throw error
       return data

@@ -12,6 +12,13 @@
     </ion-toolbar>
   </ion-header>
 
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [duration]="2000"
+    (didDismiss)="toastOpen = false">
+  </ion-toast>
+
   <ion-item>
     <ion-toggle [checked]="theme.dark" (ionChange)="theme.toggle()">
       Dark Mode
@@ -30,15 +37,31 @@
         </ion-item>
 
         <!-- Details -->
-        <div slot="content">
+        <div slot="content" class="sets">
           @for (s of w.workout_set; track s.id) {
-            <ion-item>
-              <ion-label>{{ s.exercise?.name }} – Satz {{ s.set_number }}</ion-label>
-              <ion-note slot="end">
-                {{ s.weight ? s.weight + ' kg' : 'Körpergewicht' }} × {{ s.reps }}
-              </ion-note>
-            </ion-item>
+
+            <!-- Übungsname nur beim ersten Satz -->
+            @if (s.set_number === 1) {
+              <h3 class="exercise-name">{{ s.exercise?.name }}</h3>
+            }
+
+            <div class="set-row">
+              <span class="set-label">Satz {{ s.set_number }}</span>
+              <ion-input class="box" type="number" inputmode="decimal"
+                label="kg" labelPlacement="stacked"
+                [(ngModel)]="s.weight" (ionBlur)="saveSet(s)">
+              </ion-input>
+              <ion-input class="box" type="number" inputmode="numeric"
+                label="Reps" labelPlacement="stacked"
+                [(ngModel)]="s.reps" (ionBlur)="saveSet(s)">
+              </ion-input>
+            </div>
           }
+
+          <ion-button expand="block" color="danger" fill="outline" class="delete"
+            (click)="deleteWorkout(w.id)">
+            Workout löschen
+          </ion-button>
         </div>
 
       </ion-accordion>

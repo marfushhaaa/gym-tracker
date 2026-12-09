@@ -1,3 +1,10 @@
+<ion-toast
+  [isOpen]="toastOpen"
+  [message]="toastMessage"
+  [duration]="2000"
+  (didDismiss)="toastOpen = false">
+</ion-toast>
+
 <!-- Name + Date -->
 <ion-item lines="none">
   <ion-input [(ngModel)]="name" placeholder="Name"></ion-input>
@@ -51,9 +58,3 @@
   <ion-button expand="block" class="save" (click)="save()">Workout speichern</ion-button>
 }
 
-<ion-toast
-  [isOpen]="toastOpen"
-  [message]="toastMessage"
-  [duration]="2000"
-  (didDismiss)="toastOpen = false">
-</ion-toast>

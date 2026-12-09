@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common'
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonIcon, IonButton, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, IonToggle, IonInput } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonIcon, IonButton, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, IonToggle, IonInput, IonToast } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
 
 import { ThemeService } from '../../services/theme.services';
 
@@ -13,13 +14,15 @@ import { WorkoutSet } from '../../data/workout-set';
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [ IonButton, IonIcon, IonButtons, IonHeader, IonToolbar, IonTitle, IonContent, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, DatePipe, IonToggle, NavComponent, IonInput],
+  imports: [IonToast,  IonButton, IonIcon, IonButtons, IonHeader, IonToolbar, IonTitle, IonContent, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, DatePipe, IonToggle, NavComponent, FormsModule, IonInput],
 })
 export class HomePage {
   constructor() {
   }
 
   theme = inject(ThemeService)
+  toastMessage = ''
+  toastOpen = false
 
   private workoutService = inject(WorkoutService)
   workouts = signal<Workout[]>([])
@@ -32,8 +35,16 @@ export class HomePage {
     await this.workoutService.updateWorkoutSet(set)
   }
 
+
   async deleteWorkout(id: number) {
-    await this.workoutService.deleteWorkout(id)
-    this.workouts.update(list => list.filter(w => w.id !== id))
+    try {
+      await this.workoutService.deleteWorkout(id)
+      this.workouts.update(list => list.filter(w => w.id !== id))
+      this.toastMessage = 'Workout gelöscht ✅'
+    } catch (e) {
+      console.error(e)
+      this.toastMessage = 'Löschen fehlgeschlagen ❌'
+    }
+    this.toastOpen = true
   }
 }
