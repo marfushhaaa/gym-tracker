@@ -34,3 +34,10 @@
 @if (program()) {
   <ion-button expand="block" (click)="save()">Workout speichern</ion-button>
 }
+
+<ion-toast
+  [isOpen]="toastOpen"
+  [message]="toastMessage"
+  [duration]="2000"
+  (didDismiss)="toastOpen = false">
+</ion-toast>

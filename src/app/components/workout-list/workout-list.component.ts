@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { IonItem, IonInput, IonSelect, IonSelectOption, IonCard, IonLabel, IonButton } from '@ionic/angular'
+import { IonItem, IonInput, IonSelect, IonSelectOption, IonCard, IonLabel, IonButton, IonToast } from '@ionic/angular'
 
 import { WorkoutService } from '../../services/workout.service'
 import { TrainingprogrammService } from '../../services/trainingprogramm.service'
@@ -12,7 +12,7 @@ import { WorkoutSet } from '../../data/workout-set'
   selector: 'app-workout-list',
   templateUrl: './workout-list.component.html',
   styleUrls: ['./workout-list.component.scss'],
-  imports: [IonItem, FormsModule, IonInput, IonSelect, IonSelectOption, IonCard, IonLabel, IonButton],
+  imports: [IonItem, IonToast, FormsModule, IonInput, IonSelect, IonSelectOption, IonCard, IonLabel, IonButton],
 })
 export class WorkoutListComponent implements OnInit {
 
@@ -25,6 +25,8 @@ export class WorkoutListComponent implements OnInit {
   sets = signal<WorkoutSet[]>([]) // exercises in workout 
 
   name = ''
+  toastMessage = ''
+  toastOpen = false
   date = new Date().toISOString().slice(0, 10) 
 
   constructor() {}
@@ -53,22 +55,29 @@ export class WorkoutListComponent implements OnInit {
     const program = this.program()
     if (!program) return
 
-    const workout = await this.workoutService.createWorkout({
-      user_id: program.user_id,
-      program_id: program.id,
-      date: this.date,
-      description: this.name
-    } as Workout)
+    try {
+      const workout = await this.workoutService.createWorkout({
+        user_id: program.user_id,
+        program_id: program.id,
+        date: this.date,
+        description: this.name
+      } as Workout)
 
-    for (const set of this.sets()) {
-      if (set.reps > 0) {
-        await this.workoutService.createWorkoutSet({ ...set, workout_id: workout.id })
+      for (const set of this.sets()) {
+        if (set.reps > 0) {
+          await this.workoutService.createWorkoutSet({ ...set, workout_id: workout.id })
+        }
       }
+
+      this.program.set(null)
+      this.sets.set([])
+      this.name = ''
+      this.toastMessage = 'Workout gespeichert ✅'
+    } catch (e) {
+      console.error(e)
+      this.toastMessage = 'Speichern fehlgeschlagen ❌'
     }
 
-    // Formular leeren
-    this.program.set(null)
-    this.sets.set([])
-    this.name = ''
+    this.toastOpen = true
   }
 }

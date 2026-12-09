@@ -39,7 +39,7 @@ export class WorkoutService {
    }
 
    async createWorkout(workout : Workout) : Promise<any>{
-      const {data} = await this.supabase.client
+      const {data, error} = await this.supabase.client
       .from('workout')
       .insert({
          user_id: workout.user_id,
@@ -50,11 +50,12 @@ export class WorkoutService {
       .select('*')
       .single();
 
+      if (error) throw error
       return data
    }
 
    async updateWorkout (workout: Workout) : Promise<any> {
-      const {data} = await this.supabase.client
+      const {data, error} = await this.supabase.client
       .from('workout')
       .update({
          user_id: workout.user_id,
@@ -66,13 +67,14 @@ export class WorkoutService {
       .select()
       .single()
 
+      if (error) throw error
       return data
    }
 
 
    // workout-set
    async createWorkoutSet(workoutSet : WorkoutSet) : Promise<any>{
-      const {data} = await this.supabase.client
+      const {data, error} = await this.supabase.client
       .from('workout_set')
       .insert({
          workout_id: workoutSet.workout_id,
@@ -84,11 +86,12 @@ export class WorkoutService {
       .select('*')
       .single();
 
+      if (error) throw error
       return data
    }
 
    async updateWorkoutSet(workoutSet : WorkoutSet) : Promise<any>{
-      const {data} = await this.supabase.client
+      const {data, error} = await this.supabase.client
       .from('workout_set')
       .update(
          {
@@ -103,6 +106,7 @@ export class WorkoutService {
       .select()
       .single();
 
+      if (error) throw error
       return data
    }
 }
