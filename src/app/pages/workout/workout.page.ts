@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
 
+import { WorkoutListComponent } from '../../components/workout-list/workout-list.component';
 
 @Component({
   selector: 'app-workout',
   templateUrl: 'workout.page.html',
   styleUrls: ['workout.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, WorkoutListComponent],
 })
 export class WorkoutPage {
   constructor() {}

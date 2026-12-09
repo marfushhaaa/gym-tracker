@@ -7,7 +7,6 @@ import { TrainingprogrammService } from '../../services/trainingprogramm.service
 import { TrainingProgram } from '../../data/training-program'
 import { Workout } from '../../data/workout'
 import { WorkoutSet } from '../../data/workout-set'
-import { IonItem } from "@ionic/angular";
 
 @Component({
   selector: 'app-workout-list',
@@ -30,7 +29,7 @@ export class WorkoutListComponent implements OnInit {
 
   constructor() {}
 
-  ngOnInit() {
+  async ngOnInit() {
     this.programs.set(await this.programService.getPrograms())
   }
 
