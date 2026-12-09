@@ -71,6 +71,14 @@ export class WorkoutService {
       return data
    }
 
+   async deleteWorkout(id: number): Promise<void> {
+      const { error } = await this.supabase.client
+         .from('workout')
+         .delete()
+         .eq('id', id)
+
+      if (error) throw error
+   }
 
    // workout-set
    async createWorkoutSet(workoutSet : WorkoutSet) : Promise<any>{
