@@ -31,8 +31,8 @@ export class WorkoutService {
    async getWorkouts() : Promise <any> {
       const { data, error } = await this.supabase.client
          .from('workout')
-         .select('*')
-         .order('date')
+         .select('*, training_program(title), workout_set(*, exercise(*))')
+         .order('date', { ascending: false })
 
       if (error) throw error
       return data
