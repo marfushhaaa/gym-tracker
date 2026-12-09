@@ -1,1 +1,36 @@
-<p>workout-list works!</p>
+<!-- Name + Date -->
+<ion-item lines="none">
+  <ion-input [(ngModel)]="name" placeholder="Name"></ion-input>
+  <ion-input slot="end" type="date" [(ngModel)]="date"></ion-input>
+</ion-item>
+
+<!-- Trainingsprogramm -->
+<ion-item lines="none">
+  <ion-select
+    placeholder="Trainingsprogramm wählen"
+    interface="popover"
+    (ionChange)="selectProgram($event.detail.value)">
+    @for (p of programs(); track p.id) {
+      <ion-select-option [value]="p">{{ p.title }}</ion-select-option>
+    }
+  </ion-select>
+</ion-item>
+
+<!-- Wourkout-Set -->
+@for (set of sets(); track $index) {
+  <ion-card>
+    <ion-item lines="none">
+      <ion-label>
+        {{ set.exercise?.name }}
+        <p>Satz {{ set.set_number }}</p>
+      </ion-label>
+      <ion-input type="number" placeholder="kg" [(ngModel)]="set.weight"></ion-input>
+      <ion-input type="number" placeholder="Reps" [(ngModel)]="set.reps"></ion-input>
+    </ion-item>
+  </ion-card>
+}
+
+<!-- Save -->
+@if (program()) {
+  <ion-button expand="block" (click)="save()">Workout speichern</ion-button>
+}
