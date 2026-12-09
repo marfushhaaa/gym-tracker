@@ -16,6 +16,12 @@
     </ion-toolbar>
   </ion-header>
 
+  <ion-item>
+    <ion-toggle [checked]="theme.dark" (ionChange)="theme.toggle()">
+      Dark Mode
+    </ion-toggle>
+  </ion-item>
+
   <ion-accordion-group>
     @for (w of workouts(); track w.id) {
       <ion-accordion [value]="w.id">
