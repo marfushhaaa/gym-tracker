@@ -39,6 +39,24 @@ export class WorkoutListComponent implements OnInit {
     this.programs.set(await this.programService.getPrograms())
   }
 
+  // Rückmeldung beim Tippen
+  validate(event: Event) {
+    const el = event.target as any   // das <ion-input>-Element
+    const value = Number(el.value)
+    const empty = el.value === '' || el.value == null
+    const valid = empty || (value >= Number(el.min) && value <= Number(el.max))
+
+    el.classList.add('ion-touched')
+    el.classList.toggle('ion-valid', valid)
+    el.classList.toggle('ion-invalid', !valid)
+  }
+
+  // Prüfung vor dem Speichern
+  private isValid(set: WorkoutSet): boolean {
+    const reps = Number(set.reps ?? 0)
+    const weight = Number(set.weight ?? 0)
+    return reps >= 0 && reps <= 50 && weight >= 0 && weight <= 120
+  }
  
   selectProgram(program: TrainingProgram) {
     this.program.set(program)
@@ -61,6 +79,12 @@ export class WorkoutListComponent implements OnInit {
     const program = this.program()
     if (!program) return
 
+     const allSets = this.groups().flatMap(g => g.sets)
+      if (!allSets.every(set => this.isValid(set))) {
+        this.toastMessage = 'Bitte gültige Werte eingeben ❌'
+        this.toastOpen = true
+        return
+      }
     try {
       const workout = await this.workoutService.createWorkout({
         user_id: program.user_id,
