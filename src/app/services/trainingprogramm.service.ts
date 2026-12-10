@@ -6,6 +6,7 @@ import { TrainingProgram } from "../data/training-program";
 import { ProgramExercise } from "../data/program-exercise";
 
 import { Preferences } from '@capacitor/preferences';
+import { Network } from '@capacitor/network'
 
 
 
@@ -31,30 +32,28 @@ export class TrainingprogrammService {
       return data
    }
 
-   async getPrograms() : Promise <any> {
-      try {
-         const { data, error } = await this.supabase.client
+   async getPrograms(): Promise<any> {
+      const { connected } = await Network.getStatus()
+
+      // if offline, then load offline copy
+      if (!connected) {
+         return this.loadLocal('programs')
+      }
+
+      const { data, error } = await this.supabase.client
          .from('training_program')
          .select('*, program_exercise(*, exercise(*))')
          .order('title')
 
-         if (error) throw error
+      if (error) return this.loadLocal('programs')
 
-         // create local copy
-         await Preferences.set({
-            key: 'programms',
-            value: JSON.stringify(data),
-         });
-         console.log('create a copy');
-         return data
-      } catch (e) {
+      await Preferences.set({ key: 'programs', value: JSON.stringify(data) })
+      return data
+   }
 
-         console.log('load copy');
-         // if an error occures, load the last copy
-         const { value } = await Preferences.get({ key: 'programms' });
-         if (value) return JSON.parse(value);
-         throw e;
-      } 
+   private async loadLocal(key: string) {
+      const { value } = await Preferences.get({ key })
+      return value ? JSON.parse(value) : []
    }
 
    async createTrainingprogramm(program : TrainingProgram) : Promise<any>{
