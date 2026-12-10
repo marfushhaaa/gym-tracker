@@ -39,9 +39,10 @@
         @for (set of group.sets; track $index) {
           <div class="set-row">
             <span class="set-label">Satz {{ set.set_number }}</span>
-            <ion-input  class="box" type="number" min="0" max="120" helperText="Enter a valid weight" errorText="Invalid weight" 
-              (ionInput)="validate($event)"
-              (ionBlur)="validate($event)" inputmode="decimal"
+            <ion-input  class="box" type="number" 
+              min="0" max="120" 
+              helperText="0-120" 
+              errorText="Invalid weight" inputmode="decimal"
               label="kg" labelPlacement="stacked" [(ngModel)]="set.weight">
             </ion-input>
             <ion-input class="box" type="number" inputmode="numeric"
@@ -49,9 +50,7 @@
               min="0" max="50"
               helperText="0–50"
               errorText="Ungültige Anzahl Reps"
-              [(ngModel)]="set.reps"
-              (ionInput)="validate($event)"
-              (ionBlur)="validate($event)">
+              [(ngModel)]="set.reps">
             </ion-input>
           </div>
         }

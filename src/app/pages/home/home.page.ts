@@ -27,11 +27,24 @@ export class HomePage {
   private workoutService = inject(WorkoutService)
   workouts = signal<Workout[]>([])
 
+  // Prüfung vor dem Speichern
+  private isValid(set: WorkoutSet): boolean {
+    const reps = Number(set.reps ?? 0)
+    const weight = Number(set.weight ?? 0)
+    return reps >= 0 && reps <= 50 && weight >= 0 && weight <= 120
+  }
+
+
   async ionViewWillEnter() {
     this.workouts.set(await this.workoutService.getWorkouts())
   }
 
   async saveSet(set: WorkoutSet) {
+    if (!this.isValid(set)) {
+      this.toastMessage = 'Bitte gültige Werte eingeben ❌'
+      this.toastOpen = true
+      return
+    }
     try {
       await this.workoutService.updateWorkoutSet(set)
       this.toastMessage = 'Satz gespeichert ✅'

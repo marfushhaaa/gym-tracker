@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core'
+import { Component, OnInit, inject, signal, effect } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
   IonItem, IonInput, IonSelect, IonSelectOption, IonLabel, IonButton,
@@ -9,6 +9,7 @@ import { TrainingprogrammService } from '../../services/trainingprogramm.service
 import { TrainingProgram } from '../../data/training-program'
 import { Workout } from '../../data/workout'
 import { WorkoutSet } from '../../data/workout-set'
+import { NetworkService } from '../../services/network.service'
 
 @Component({
   selector: 'app-workout-list',
@@ -27,6 +28,8 @@ export class WorkoutListComponent implements OnInit {
   programs = signal<TrainingProgram[]>([])
   program = signal<TrainingProgram | null>(null)
 
+  private network = inject(NetworkService)
+
   // workout sets for each exercise
   groups = signal<{ name: string, sets: WorkoutSet[] }[]>([])
 
@@ -35,8 +38,21 @@ export class WorkoutListComponent implements OnInit {
   toastMessage = ''
   toastOpen = false
 
-  async ngOnInit() {
+
+  constructor() {
+    // reload if online
+    effect(() => {
+      if (this.network.online()) {
+        this.loadData()
+      }
+    })
+  }
+
+  async loadData() {
     this.programs.set(await this.programService.getPrograms())
+  }
+  async ngOnInit() {
+    this.loadData();
   }
 
   // Rückmeldung beim Tippen
@@ -79,12 +95,12 @@ export class WorkoutListComponent implements OnInit {
     const program = this.program()
     if (!program) return
 
-     const allSets = this.groups().flatMap(g => g.sets)
+    const allSets = this.groups().flatMap(g => g.sets)
       if (!allSets.every(set => this.isValid(set))) {
         this.toastMessage = 'Bitte gültige Werte eingeben ❌'
         this.toastOpen = true
         return
-      }
+    }
     try {
       const workout = await this.workoutService.createWorkout({
         user_id: program.user_id,

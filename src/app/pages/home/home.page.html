@@ -49,10 +49,17 @@
               <span class="set-label">Satz {{ s.set_number }}</span>
               <ion-input class="box" type="number" inputmode="decimal"
                 label="kg" labelPlacement="stacked"
+                min="0" max="120" 
+                helperText="0-120" 
+                errorText="Invalid weight" 
                 [(ngModel)]="s.weight" (ionBlur)="saveSet(s)">
               </ion-input>
               <ion-input class="box" type="number" inputmode="numeric"
                 label="Reps" labelPlacement="stacked"
+                 min="0" max="50"
+                helperText="0–50"
+                errorText="Ungültige Anzahl Reps"
+                [(ngModel)]="s.reps"
                 [(ngModel)]="s.reps" (ionBlur)="saveSet(s)">
               </ion-input>
             </div>
