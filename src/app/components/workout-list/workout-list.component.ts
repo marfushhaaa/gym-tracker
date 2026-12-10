@@ -47,24 +47,15 @@ export class WorkoutListComponent implements OnInit {
       }
     })
   }
-
+  async ionViewWillEnter() {
+    this.loadData()
+  }
+  
   async loadData() {
     this.programs.set(await this.programService.getPrograms())
   }
   async ngOnInit() {
     this.loadData();
-  }
-
-  // Rückmeldung beim Tippen
-  validate(event: Event) {
-    const el = event.target as any   // das <ion-input>-Element
-    const value = Number(el.value)
-    const empty = el.value === '' || el.value == null
-    const valid = empty || (value >= Number(el.min) && value <= Number(el.max))
-
-    el.classList.add('ion-touched')
-    el.classList.toggle('ion-valid', valid)
-    el.classList.toggle('ion-invalid', !valid)
   }
 
   // Prüfung vor dem Speichern

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, effect } from '@angular/core';
 import { DatePipe } from '@angular/common'
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonIcon, IonButton, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, IonToggle, IonInput, IonToast } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +10,8 @@ import { WorkoutService } from '../../services/workout.service';
 import { NavComponent } from '../../components/nav/nav.component';
 import { WorkoutSet } from '../../data/workout-set';
 
+import { NetworkService } from '../../services/network.service';
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -17,8 +19,6 @@ import { WorkoutSet } from '../../data/workout-set';
   imports: [IonToast,  IonButton, IonIcon, IonButtons, IonHeader, IonToolbar, IonTitle, IonContent, IonAccordionGroup, IonAccordion, IonItem, IonLabel, IonNote, DatePipe, IonToggle, NavComponent, FormsModule, IonInput],
 })
 export class HomePage {
-  constructor() {
-  }
 
   theme = inject(ThemeService)
   toastMessage = ''
@@ -26,6 +26,16 @@ export class HomePage {
 
   private workoutService = inject(WorkoutService)
   workouts = signal<Workout[]>([])
+  network = inject(NetworkService);
+
+    constructor() {
+    // lädt neu, sobald das Netz zurück ist
+    effect(() => {
+      if (this.network.online()) {
+        this.loadData()
+      }
+    })
+  }
 
   // Prüfung vor dem Speichern
   private isValid(set: WorkoutSet): boolean {
@@ -35,8 +45,12 @@ export class HomePage {
   }
 
 
-  async ionViewWillEnter() {
+    
+  async loadData() {
     this.workouts.set(await this.workoutService.getWorkouts())
+  }
+  async ionViewWillEnter() {
+    this.loadData();
   }
 
   async saveSet(set: WorkoutSet) {

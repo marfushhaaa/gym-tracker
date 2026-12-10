@@ -1,10 +1,11 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, effect } from '@angular/core';
 import type { OnInit, WritableSignal } from '@angular/core';
 import { IonLabel, IonList, IonItemGroup, IonItemDivider, IonItemSliding, IonItem, IonBadge, IonItemOptions, IonItemOption, IonIcon } from "@ionic/angular";
 
 
 import type { Exercise } from '../../data/exercise';
 import { ExerciseService } from '../../services/exercise.service';
+import { NetworkService } from '../../services/network.service';
 
 @Component({
   selector: 'app-exercise-list',
@@ -13,11 +14,19 @@ import { ExerciseService } from '../../services/exercise.service';
   imports: [IonIcon, IonItemOption, IonItemOptions, IonBadge, IonItem, IonItemSliding, IonItemDivider,  IonItemGroup, IonList, IonLabel, ],
 })
 export class ExerciseListComponent implements OnInit {
-  constructor() {}
 
   exerciseService: ExerciseService = inject(ExerciseService)
   exercises: WritableSignal<Exercise[]> = signal([])
+  private network = inject(NetworkService)
 
+  constructor() {
+    // lädt neu, sobald das Netz zurück ist
+    effect(() => {
+      if (this.network.online()) {
+        this.loadData()
+      }
+    })
+  }
 
   categories = computed(() =>
     [...new Set(this.exercises().map(e => e.category))])
@@ -26,11 +35,12 @@ export class ExerciseListComponent implements OnInit {
         this.loadData()
     }
 
+    async ionViewWillEnter() {
+        this.loadData()
+    }
+
     async loadData(): Promise<void> {
-        this.exerciseService.getExercises()
-            .then(data => {
-                this.exercises.set(data)
-            })
+        this.exercises.set(await this.exerciseService.getExercises());
     }
 
     getExercisesOfCategory(category: string): Exercise[] {

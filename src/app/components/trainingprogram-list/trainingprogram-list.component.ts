@@ -1,9 +1,11 @@
-import { Component, OnInit, signal, WritableSignal, inject } from '@angular/core';
+import { Component, OnInit, signal, WritableSignal, inject, effect } from '@angular/core';
 
 import { ProgramExercise } from '../../data/program-exercise';
 import { TrainingProgram } from '../../data/training-program';
 import { TrainingprogrammService } from '../../services/trainingprogramm.service';
 import { IonItemDivider, IonItem, IonItemGroup, IonLabel, IonItemSliding, IonList } from "@ionic/angular";
+
+import { NetworkService } from '../../services/network.service';
 
 @Component({
   selector: 'app-trainingprogram-list',
@@ -12,18 +14,30 @@ import { IonItemDivider, IonItem, IonItemGroup, IonLabel, IonItemSliding, IonLis
   imports: [IonList, IonItemSliding, IonLabel, IonItemGroup, IonItem, IonItemDivider, ],
 })
 export class TrainingprogramListComponent implements OnInit {
-  constructor() {}
 
   trainingProgrammService: TrainingprogrammService = inject(TrainingprogrammService)
   trainingProgramm: WritableSignal<TrainingProgram[]> = signal([])
 
+  network = inject(NetworkService);
     toastMessage = ''
     toastOpen = false
 
 
-  ngOnInit(): void {
-      this.loadData()
-  }
+    ngOnInit(): void {
+        this.loadData()
+    }
+    constructor() {
+    // lädt neu, sobald das Netz zurück ist
+    effect(() => {
+        if (this.network.online()) {
+            this.loadData()
+            }
+        })
+    }
+
+    async ionViewWillEnter() {
+        this.loadData()
+    }
 
   async loadData(): Promise<void> {
     this.trainingProgramm.set(await this.trainingProgrammService.getPrograms());
