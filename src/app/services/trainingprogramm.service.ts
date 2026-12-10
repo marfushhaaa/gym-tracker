@@ -5,6 +5,9 @@ import { SupabaseService } from './supabase.service';
 import { TrainingProgram } from "../data/training-program";
 import { ProgramExercise } from "../data/program-exercise";
 
+import { Preferences } from '@capacitor/preferences';
+
+
 
 @Injectable({
   providedIn: 'root'
@@ -29,13 +32,29 @@ export class TrainingprogrammService {
    }
 
    async getPrograms() : Promise <any> {
-      const { data, error } = await this.supabase.client
+      try {
+         const { data, error } = await this.supabase.client
          .from('training_program')
          .select('*, program_exercise(*, exercise(*))')
          .order('title')
 
-      if (error) throw error
-      return data
+         if (error) throw error
+
+         // create local copy
+         await Preferences.set({
+            key: 'programms',
+            value: JSON.stringify(data),
+         });
+         console.log('create a copy');
+         return data
+      } catch (e) {
+
+         console.log('load copy');
+         // if an error occures, load the last copy
+         const { value } = await Preferences.get({ key: 'programms' });
+         if (value) return JSON.parse(value);
+         throw e;
+      } 
    }
 
    async createTrainingprogramm(program : TrainingProgram) : Promise<any>{
