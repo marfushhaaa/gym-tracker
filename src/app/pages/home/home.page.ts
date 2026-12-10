@@ -32,7 +32,14 @@ export class HomePage {
   }
 
   async saveSet(set: WorkoutSet) {
-    await this.workoutService.updateWorkoutSet(set)
+    try {
+      await this.workoutService.updateWorkoutSet(set)
+      this.toastMessage = 'Satz gespeichert ✅'
+    } catch (e) {
+      console.error(e)
+      this.toastMessage = 'Speichern fehlgeschlagen ❌'
+    }
+    this.toastOpen = true
   }
 
 
