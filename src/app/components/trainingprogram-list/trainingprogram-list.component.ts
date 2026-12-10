@@ -17,6 +17,8 @@ export class TrainingprogramListComponent implements OnInit {
   trainingProgrammService: TrainingprogrammService = inject(TrainingprogrammService)
   trainingProgramm: WritableSignal<TrainingProgram[]> = signal([])
 
+    toastMessage = ''
+    toastOpen = false
 
 
   ngOnInit(): void {
@@ -24,10 +26,7 @@ export class TrainingprogramListComponent implements OnInit {
   }
 
   async loadData(): Promise<void> {
-      this.trainingProgrammService.getPrograms()
-          .then(data => {
-              this.trainingProgramm.set(data)
-          })
+    this.trainingProgramm.set(await this.trainingProgrammService.getPrograms());
   }
 
   async getProgramWithExercises(programId: number) {
