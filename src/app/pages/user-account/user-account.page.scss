@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 4px;
+}
