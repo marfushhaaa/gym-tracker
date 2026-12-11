@@ -38,7 +38,7 @@ npm install
 
 ## 2. Environment-Datei anlegen
 
-Die Datei mit den Zugangsdaten liegt aus Sicherheitsgründen **nicht** im Repository. Erstellen Sie danach `environment.ts` und `environment.prod.ts` und in den beiden Dateien die Werte aus Dokumentation eintragen.
+Die Datei mit den Zugangsdaten liegt aus Sicherheitsgründen **nicht** im Repository. Erstellen Sie deshalb in `src/environments` `environment.ts` und `environment.prod.ts` und in den beiden Dateien die Werte aus Dokumentation eintragen.
 
 Beispiel:
 
@@ -99,6 +99,9 @@ In `android/app/src/main/AndroidManifest.xml` muss die Kamera-Berechtigung vorha
 
 ```xml
 <uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 ```
 
 ### 5.4 Im Emulator oder auf dem Gerät starten
@@ -119,27 +122,3 @@ oder in Android Studio öffnen (`npx cap open android`) und auf **Run** klicken.
 Vor jeder neuen Version in `android/app/build.gradle` `versionCode` und `versionName` erhöhen.
 
 > **Hinweis Splash Screen:** Ab Android 12 zeigt Android beim Start systembedingt das App-Icon als Splash Screen an. Das vollständige Splash-Bild erscheint auf Geräten mit Android 11 oder älter.
-
----
-
-## Projektstruktur (Auszug)
-
-```
-src/app/
-  components/      wiederverwendbare Components (z.B. Navigation, Workout-Erfassung)
-  data/            Datenmodelle (Exercise, Workout, WorkoutSet, ...)
-  pages/           Seiten der App (Home, Workout, Exercises, Programm, Account)
-  services/        Datenzugriff auf Supabase, Netzwerk, Theme
-assets/            Quellbilder für App-Icon und Splash Screen
-```
-
-## Funktionen
-
-- Übungen verwalten (erstellen, anzeigen, löschen), gruppiert nach Kategorie
-- Trainingsprogramme mit Übungen, Sätzen und Wiederholungen
-- Workouts erfassen, anzeigen, bearbeiten und löschen
-- Validierung der Eingaben (Gewicht 0–120 kg, Reps 0–50)
-- Offline-Modus: Daten werden lokal gespeichert und ohne Internet angezeigt
-- Online-/Offline-Hinweis
-- Fortschrittsfotos mit der Kamera
-- Dark Mode (manuell umschaltbar)
