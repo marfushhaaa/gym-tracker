@@ -31,7 +31,7 @@ export class AppComponent implements OnInit {
       effect(() => {
         const online = this.network.online()
 
-        // beim App-Start keinen Toast zeigen
+        // when app is starting, no toast
         if (this.firstRun) {
           this.firstRun = false
           return

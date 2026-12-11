@@ -20,7 +20,7 @@ export class ExerciseListComponent implements OnInit {
   private network = inject(NetworkService)
 
   constructor() {
-    // lädt neu, sobald das Netz zurück ist
+    // reload when the network is present
     effect(() => {
       if (this.network.online()) {
         this.loadData()
@@ -52,6 +52,11 @@ export class ExerciseListComponent implements OnInit {
         return filteredExercises
     }
 
+
+
+
+    
+    // Not implemented, TODO.
     async create(exercise: Exercise) {
         const created = await this.exerciseService.createExercise(exercise)
         this.exercises.update(list => [...list, created])

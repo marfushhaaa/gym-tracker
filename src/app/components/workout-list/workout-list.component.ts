@@ -58,7 +58,7 @@ export class WorkoutListComponent implements OnInit {
     this.loadData();
   }
 
-  // Prüfung vor dem Speichern
+  // Check before saving
   private isValid(set: WorkoutSet): boolean {
     const reps = Number(set.reps ?? 0)
     const weight = Number(set.weight ?? 0)

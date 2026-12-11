@@ -36,7 +36,6 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
 
-// ===== Modernes, schlichtes Design (für alle Seiten) =====
 .modern {
   ion-item-divider,
   .section-title {
@@ -67,7 +66,6 @@
     white-space: normal;
   }
 
-  // Accordions als Karten
   ion-accordion {
    width: auto;          
     margin: 6px 12px;
@@ -82,7 +80,6 @@
   }
 }
 
-// Eingabe-Boxen (Gewicht / Reps)
 .box {
   --background: var(--ion-background-color-step-100, #eeeeee);
   --padding-start: 12px;
@@ -103,7 +100,6 @@
   margin-top: 4px;
 }
 
-// Grosser, runder Haupt-Button
 .main-button {
   --border-radius: 14px;
   margin: 24px 12px;

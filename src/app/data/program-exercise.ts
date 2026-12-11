@@ -1,4 +1,3 @@
-// program-exercise.ts
 import { Exercise } from './exercise'
 
 export class ProgramExercise {

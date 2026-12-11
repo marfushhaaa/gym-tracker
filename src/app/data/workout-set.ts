@@ -5,8 +5,8 @@ export class WorkoutSet {
   public workout_id!: number
   public exercise_id!: number
   public set_number: number = 1
-  public weight: number | null = null // null = Körpergewicht
+  public weight: number | null = null // null = bodyweight
   public reps: number = 0
 
-  public exercise?: Exercise   // nur zum Anzeigen, wird nicht gespeichert
+  public exercise?: Exercise   
 }

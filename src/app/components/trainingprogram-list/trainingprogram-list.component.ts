@@ -27,7 +27,7 @@ export class TrainingprogramListComponent implements OnInit {
         this.loadData()
     }
     constructor() {
-    // lädt neu, sobald das Netz zurück ist
+    // reload when the network is present
     effect(() => {
         if (this.network.online()) {
             this.loadData()
@@ -39,21 +39,23 @@ export class TrainingprogramListComponent implements OnInit {
         this.loadData()
     }
 
-  async loadData(): Promise<void> {
-    this.trainingProgramm.set(await this.trainingProgrammService.getPrograms());
-  }
+    async loadData(): Promise<void> {
+        this.trainingProgramm.set(await this.trainingProgrammService.getPrograms());
+    }
 
-  async getProgramWithExercises(programId: number) {
-      const pe = await this.trainingProgrammService.getProgramWithExercises(programId)
-      this.trainingProgramm.set(pe);
-  }
-  /*async create(exercise: Exercise) {
-      const created = await this.trainingProgrammService.createExercise(exercise)
-      this.exercises.update(list => [...list, created])
-  }
+    async getProgramWithExercises(programId: number) {
+        const pe = await this.trainingProgrammService.getProgramWithExercises(programId)
+        this.trainingProgramm.set(pe);
+    }
 
-  async update(exercise: Exercise) {
-      const updated = await this.trainingProgrammService.updateExercise(exercise)
-      this.exercises.update(list => list.map(e => e.id === updated.id ? updated : e))
-  }*/
+    // Not implemented, TODO
+    /*async create(exercise: Exercise) {
+        const created = await this.trainingProgrammService.createExercise(exercise)
+        this.exercises.update(list => [...list, created])
+    }
+
+    async update(exercise: Exercise) {
+        const updated = await this.trainingProgrammService.updateExercise(exercise)
+        this.exercises.update(list => list.map(e => e.id === updated.id ? updated : e))
+    }*/
 }
