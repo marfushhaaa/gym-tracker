@@ -31,8 +31,8 @@ GymTracker ist eine mobile App, mit der man Trainingsprogramme erstellen, Workou
 ## 1. Projekt klonen und installieren
 
 ```bash
-git clone <REPOSITORY-URL> gymtracker
-cd gymtracker
+git clone <REPOSITORY-URL>
+cd gym-tracker
 npm install
 ```
 
