@@ -1,67 +1,77 @@
+<div class="modern">
+
+  <!-- Details -->
+  <span class="section-title">Details</span>
+  <ion-item lines="none">
+    <ion-input [(ngModel)]="name" placeholder="Name des Workouts"></ion-input>
+    <ion-input slot="end" type="date" [(ngModel)]="date"></ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-select
+      placeholder="Trainingsprogramm wählen"
+      interface="popover"
+      (ionChange)="selectProgram($event.detail.value)">
+      @for (p of programs(); track p.id) {
+        <ion-select-option [value]="p">{{ p.title }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  <!-- Übungen -->
+  @if (groups().length > 0) {
+    <span class="section-title">Übungen</span>
+  }
+
+  <ion-accordion-group [multiple]="true">
+    @for (group of groups(); track $index) {
+      <ion-accordion [value]="$index">
+
+        <ion-item slot="header" lines="none">
+          <ion-label>
+            <h2>{{ group.name }}</h2>
+            <p>{{ group.sets.length }} Sätze</p>
+          </ion-label>
+        </ion-item>
+
+        <div slot="content" class="sets">
+          @for (set of group.sets; track $index) {
+            <div class="set-row">
+              <span class="set-label">Satz {{ set.set_number }}</span>
+              <ion-input class="box" type="number" inputmode="decimal"
+                label="kg" labelPlacement="stacked" [(ngModel)]="set.weight"
+                [class.invalid]="set.weight != null && (+set.weight < 0 || +set.weight > 120)">
+              </ion-input>
+              <ion-input class="box" type="number" inputmode="numeric"
+                label="Reps" labelPlacement="stacked" [(ngModel)]="set.reps"
+                [class.invalid]="+set.reps < 0 || +set.reps > 50">
+              </ion-input>
+            </div>
+
+            @if (set.weight != null && (+set.weight < 0 || +set.weight > 120)) {
+              <small class="error">Gewicht: 0–120 kg</small>
+            }
+            @if (+set.reps < 0 || +set.reps > 50) {
+              <small class="error">Reps: 0–50</small>
+            }
+          }
+        </div>
+
+      </ion-accordion>
+    }
+  </ion-accordion-group>
+
+  <!-- Speichern -->
+  @if (program()) {
+    <ion-button expand="block" class="main-button" (click)="save()">
+      Workout speichern
+    </ion-button>
+  }
+</div>
+
 <ion-toast
   [isOpen]="toastOpen"
   [message]="toastMessage"
   [duration]="2000"
   (didDismiss)="toastOpen = false">
 </ion-toast>
-
-<!-- Name + Date -->
-<ion-item lines="none">
-  <ion-input [(ngModel)]="name" placeholder="Name"></ion-input>
-  <ion-input slot="end" type="date" [(ngModel)]="date"></ion-input>
-</ion-item>
-
-<!-- Trainingsprogramm -->
-<ion-item lines="none">
-  <ion-select
-    placeholder="Trainingsprogramm wählen"
-    interface="popover"
-    (ionChange)="selectProgram($event.detail.value)">
-    @for (p of programs(); track p.id) {
-      <ion-select-option [value]="p">{{ p.title }}</ion-select-option>
-    }
-  </ion-select>
-</ion-item>
-
-<!-- Workout Sets -->
-<ion-accordion-group [multiple]="true">
-  @for (group of groups(); track $index) {
-    <ion-accordion [value]="$index">
-
-      <ion-item slot="header">
-        <ion-label>
-          {{ group.name }}
-          <p>{{ group.sets.length }} Sätze</p>
-        </ion-label>
-      </ion-item>
-
-      <div slot="content" class="sets">
-        @for (set of group.sets; track $index) {
-          <div class="set-row">
-            <span class="set-label">Satz {{ set.set_number }}</span>
-            <ion-input  class="box" type="number" 
-              min="0" max="120" 
-              helperText="0-120" 
-              errorText="Invalid weight" inputmode="decimal"
-              label="kg" labelPlacement="stacked" [(ngModel)]="set.weight">
-            </ion-input>
-            <ion-input class="box" type="number" inputmode="numeric"
-              label="Reps" labelPlacement="stacked"
-              min="0" max="50"
-              helperText="0–50"
-              errorText="Ungültige Anzahl Reps"
-              [(ngModel)]="set.reps">
-            </ion-input>
-          </div>
-        }
-      </div>
-
-    </ion-accordion>
-  }
-</ion-accordion-group>
-
-<!-- Speichern -->
-@if (program()) {
-  <ion-button expand="block" class="save" (click)="save()">Workout speichern</ion-button>
-}
-

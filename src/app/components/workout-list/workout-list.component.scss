@@ -2,7 +2,6 @@
   padding: 4px 16px 16px;
 }
 
-// Satz | kg | Reps → je 1/3
 .set-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -13,18 +12,4 @@
 
 .set-label {
   font-weight: 600;
-}
-
-// die Eingabe-Boxen
-.box {
-  --background: var(--ion-background-color-step-100, #f2f2f2);
-  --padding-start: 12px;
-  --padding-end: 12px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.save {
-  margin-top: 24px;
 }

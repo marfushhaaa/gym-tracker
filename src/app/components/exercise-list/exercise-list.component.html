@@ -1,16 +1,22 @@
-<ion-list>
+<ion-list lines="none" class="exercise-list">
   @for (category of categories(); track category) {
     <ion-item-group>
       <ion-item-divider>
         <ion-label>{{ category }}</ion-label>
       </ion-item-divider>
-      @for (item of getExercisesOfCategory(category); track item) {
-        <ion-item-sliding
-          >
-          <ion-item
-            [button]="true">
-            <ion-label>{{ item.name }}</ion-label>
+
+      @for (item of getExercisesOfCategory(category); track item.id) {
+        <ion-item-sliding>
+          <ion-item [button]="true" [detail]="false">
+            <ion-label>
+              <h2>{{ item.name }}</h2>
+              @if (item.description) {
+                <p>{{ item.description }}</p>
+              }
+            </ion-label>
           </ion-item>
+
+          <!-- deine ion-item-options zum Löschen bleiben hier -->
         </ion-item-sliding>
       }
     </ion-item-group>

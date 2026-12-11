@@ -1,6 +1,6 @@
 import { Component, inject, signal, computed, effect } from '@angular/core';
 import type { OnInit, WritableSignal } from '@angular/core';
-import { IonLabel, IonList, IonItemGroup, IonItemDivider, IonItemSliding, IonItem, IonBadge, IonItemOptions, IonItemOption, IonIcon } from "@ionic/angular";
+import { IonLabel, IonList, IonItemGroup, IonItemDivider, IonItemSliding, IonItem, IonBadge, IonItemOptions, IonItemOption, IonIcon, IonInput, IonAccordion, IonAccordionGroup } from "@ionic/angular";
 
 
 import type { Exercise } from '../../data/exercise';
@@ -11,7 +11,7 @@ import { NetworkService } from '../../services/network.service';
   selector: 'app-exercise-list',
   templateUrl: './exercise-list.component.html',
   styleUrls: ['./exercise-list.component.scss'],
-  imports: [IonIcon, IonItemOption, IonItemOptions, IonBadge, IonItem, IonItemSliding, IonItemDivider,  IonItemGroup, IonList, IonLabel, ],
+  imports: [IonAccordionGroup, IonAccordion, IonInput, IonIcon, IonItemOption, IonItemOptions, IonBadge, IonItem, IonItemSliding, IonItemDivider,  IonItemGroup, IonList, IonLabel, ],
 })
 export class ExerciseListComponent implements OnInit {
 

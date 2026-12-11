@@ -1,10 +1,23 @@
-
-
-<ion-list>
+<ion-list lines="none" class="modern">
   @for (program of trainingProgramm(); track program.id) {
     <ion-item-divider>{{ program.title }}</ion-item-divider>
+
     @for (pe of program.program_exercise; track pe.id) {
-      <ion-item>{{ pe.exercise?.name }} – {{ pe.sets }} × {{ pe.reps_min }}–{{ pe.reps_max }}</ion-item>
+      <ion-item>
+        <ion-label>
+          <h2>{{ pe.exercise?.name }}</h2>
+          <p>
+            {{ pe.sets }} Sätze
+            @if (pe.reps_min) {
+              · {{ pe.reps_min }}{{ pe.reps_max && pe.reps_max !== pe.reps_min ? '–' + pe.reps_max : '' }} Reps
+            }
+          </p>
+        </ion-label>
+      </ion-item>
+    } @empty {
+      <ion-item>
+        <ion-label><p>Noch keine Übungen</p></ion-label>
+      </ion-item>
     }
   }
 </ion-list>

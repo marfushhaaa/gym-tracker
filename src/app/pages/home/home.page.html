@@ -12,68 +12,78 @@
     </ion-toolbar>
   </ion-header>
 
+  <div class="modern">
+
+    <!-- Einstellungen -->
+    <span class="section-title">Einstellungen</span>
+    <ion-item lines="none">
+      <ion-toggle [checked]="theme.dark" (ionChange)="theme.toggle()">
+        Dark Mode
+      </ion-toggle>
+    </ion-item>
+
+    <!-- Workouts -->
+    <span class="section-title">Workouts</span>
+    <ion-accordion-group>
+      @for (w of workouts(); track w.id) {
+        <ion-accordion [value]="w.id">
+
+          <ion-item slot="header" lines="none">
+            <ion-label>
+              <h2>{{ w.description || 'Workout' }}</h2>
+              <p>{{ w.date | date: 'dd.MM.yyyy' }} · {{ w.training_program?.title }}</p>
+            </ion-label>
+          </ion-item>
+
+          <div slot="content" class="sets">
+            @for (s of w.workout_set; track s.id) {
+
+              @if (s.set_number === 1) {
+                <h3 class="exercise-name">{{ s.exercise?.name }}</h3>
+              }
+
+              <div class="set-row">
+                <span class="set-label">Satz {{ s.set_number }}</span>
+                <ion-input class="box" type="number" inputmode="decimal"
+                  label="kg" labelPlacement="stacked"
+                  [(ngModel)]="s.weight" (ionBlur)="saveSet(s)"
+                  [class.invalid]="s.weight != null && (+s.weight < 0 || +s.weight > 120)">
+                </ion-input>
+                <ion-input class="box" type="number" inputmode="numeric"
+                  label="Reps" labelPlacement="stacked"
+                  [(ngModel)]="s.reps" (ionBlur)="saveSet(s)"
+                  [class.invalid]="+s.reps < 0 || +s.reps > 50">
+                </ion-input>
+              </div>
+
+              @if (s.weight != null && (+s.weight < 0 || +s.weight > 120)) {
+                <small class="error">Gewicht: 0–120 kg</small>
+              }
+              @if (+s.reps < 0 || +s.reps > 50) {
+                <small class="error">Reps: 0–50</small>
+              }
+            }
+
+            <ion-button expand="block" color="danger" fill="clear" class="delete"
+              (click)="deleteWorkout(w.id)">
+              Workout löschen
+            </ion-button>
+          </div>
+
+        </ion-accordion>
+      } @empty {
+        <ion-item lines="none">
+          <ion-label><p>Noch keine Workouts gespeichert.</p></ion-label>
+        </ion-item>
+      }
+    </ion-accordion-group>
+
+  </div>
+
   <ion-toast
     [isOpen]="toastOpen"
     [message]="toastMessage"
     [duration]="2000"
     (didDismiss)="toastOpen = false">
   </ion-toast>
-
-  <ion-item>
-    <ion-toggle [checked]="theme.dark" (ionChange)="theme.toggle()">
-      Dark Mode
-    </ion-toggle>
-  </ion-item>
-
-  <ion-accordion-group>
-    @for (w of workouts(); track w.id) {
-      <ion-accordion [value]="w.id">
-
-        <ion-item slot="header">
-          <ion-label>
-            {{ w.description || 'Workout' }}
-            <p>{{ w.date | date: 'dd.MM.yyyy' }} · {{ w.training_program?.title }}</p>
-          </ion-label>
-        </ion-item>
-
-        <!-- Details -->
-        <div slot="content" class="sets">
-          @for (s of w.workout_set; track s.id) {
-
-            <!-- Übungsname nur beim ersten Satz -->
-            @if (s.set_number === 1) {
-              <h3 class="exercise-name">{{ s.exercise?.name }}</h3>
-            }
-
-            <div class="set-row">
-              <span class="set-label">Satz {{ s.set_number }}</span>
-              <ion-input class="box" type="number" inputmode="decimal"
-                label="kg" labelPlacement="stacked"
-                min="0" max="120" 
-                helperText="0-120" 
-                errorText="Invalid weight" 
-                [(ngModel)]="s.weight" (ionBlur)="saveSet(s)">
-              </ion-input>
-              <ion-input class="box" type="number" inputmode="numeric"
-                label="Reps" labelPlacement="stacked"
-                 min="0" max="50"
-                helperText="0–50"
-                errorText="Ungültige Anzahl Reps"
-                [(ngModel)]="s.reps"
-                [(ngModel)]="s.reps" (ionBlur)="saveSet(s)">
-              </ion-input>
-            </div>
-          }
-
-          <ion-button expand="block" color="danger" fill="outline" class="delete"
-            (click)="deleteWorkout(w.id)">
-            Workout löschen
-          </ion-button>
-        </div>
-
-      </ion-accordion>
-    } @empty {
-      <p>Noch keine Workouts gespeichert.</p>
-    }
-  </ion-accordion-group>
 </ion-content>
